@@ -716,11 +716,14 @@ ${head}</g>`;
 // Bento grid "at a glance": who I am, headline numbers and background in one panel of
 // cards of different sizes. Each card has a small live detail drawn in contribution squares.
 // ---------------------------------------------------------------------------
-function bento() {
+// Two panels share this grid code: 'who' is the $ whoami panel (terminal, focus, background);
+// 'nums' is the results panel (the measured numbers, plus a card for the Pam voice agent).
+function bento(kind = 'who') {
+  const who = kind === 'who';
   const W = 1000, pad = 16, gap = 14;
   const cw = (W - 2 * pad - 3 * gap) / 4;
-  const rowsH = [168, 168, 132, 132];
-  const H = 2 * pad + rowsH.reduce((a, b) => a + b, 0) + 3 * gap;
+  const rowsH = who ? [168, 168] : [168, 168, 132];
+  const H = 2 * pad + rowsH.reduce((a, b) => a + b, 0) + (rowsH.length - 1) * gap;
   const cellAt = (c, r, cs = 1, rs = 1) => ({
     x: pad + c * (cw + gap), y: pad + rowsH.slice(0, r).reduce((a, b) => a + b, 0) + r * gap,
     w: cs * cw + (cs - 1) * gap, h: rowsH.slice(r, r + rs).reduce((a, b) => a + b, 0) + (rs - 1) * gap,
@@ -736,7 +739,7 @@ function bento() {
   const cards = [];
 
   // 1. whoami terminal (2×2).
-  {
+  if (who) {
     const b = cellAt(0, 0, 2, 2);
     const G = C.accent, M = C.mute, X = C.text, B = C.link;
     const L = [
@@ -745,10 +748,9 @@ function bento() {
       ['out', [['Innover Digital · Hyderabad, India', M]]],
       ['cmd', [['cat ~/building', X]]],
       ['out', [['Eurus', B, 1], [' · enterprise AI platform', M]]],
-      ['cmd', [['agent eval --suite subpoena', X]]],
-      ['out', [[' ✓ ', G, 1], ['classification  ', X], ['98.38%', G, 1]]],
-      ['out', [[' ✓ ', G, 1], ['extraction      ', X], ['95.4%', G, 1]]],
-      ['out', [[' ✓ ', G, 1], ['reconciliation  ', X], ['92%', G, 1]]],
+      ['cmd', [['ls ~/shipped', X]]],
+      ['out', [['subpoena-pipeline/  workflow-platform/', X]]],
+      ['out', [['genie-agents/  pam-voice-agent/', X]]],
       ['cmd', [['ship --only-if evals.pass', X]]],
       ['out', [[' deployed to production ', X], ['✓', G, 1]]],
     ];
@@ -782,8 +784,8 @@ ${lines}${cur}`));
   }
 
   // 2. Turnaround: two weeks of day-squares collapse into one.
-  {
-    const b = cellAt(2, 0), T = 6, s = 10, p = 13, x = b.x + 18, y = b.y + b.h - 34;
+  if (!who) {
+    const b = cellAt(0, 0), T = 6, s = 10, p = 13, x = b.x + 18, y = b.y + b.h - 34;
     const days = Array.from({ length: 14 }, (_, i) => {
       if (i === 0) return sqr(x, y, s, C.L[2], `<animate attributeName="fill" dur="${T}s" repeatCount="indefinite" calcMode="discrete" values="${C.L[2]};${C.L[4]};${C.L[2]}" keyTimes="0;0.55;0.95"/>`);
       const t = r3(0.25 + ((14 - i) / 14) * 0.3);
@@ -794,8 +796,8 @@ ${lines}${cur}`));
   }
 
   // 3. Classification: 28 tiers fill in, all pass.
-  {
-    const b = cellAt(3, 0), T = 6, s = 10, p = 13, x = b.x + 18, y = b.y + b.h - 44;
+  if (!who) {
+    const b = cellAt(1, 0), T = 6, s = 10, p = 13, x = b.x + 18, y = b.y + b.h - 44;
     const tiers = Array.from({ length: 28 }, (_, i) => {
       const t = r3(0.05 + (i / 28) * 0.45), lvl = i % 5 === 0 ? 4 : 3;
       return sqr(x + (i % 14) * p, y + Math.floor(i / 14) * p, s, C.L[0], `<animate attributeName="fill" dur="${T}s" repeatCount="indefinite" calcMode="discrete" values="${C.L[0]};${C.L[lvl]};${C.L[0]}" keyTimes="0;${t};0.95"/>`);
@@ -803,8 +805,18 @@ ${lines}${cur}`));
     cards.push(cardBox(b, `${label(b, 'classification')}${icon(b, 'chart')}${big(b, '98.38%')}${sub(b, '28 tiers · 1,191 docs · 16 banks')}${tiers}`));
   }
 
+  // 3b. Extraction: 8 tiers fill in.
+  if (!who) {
+    const b = cellAt(2, 0), T = 6, s = 10, p = 13, x = b.x + 18, y = b.y + b.h - 34;
+    const tiers = Array.from({ length: 8 }, (_, i) => {
+      const t = r3(0.1 + (i / 8) * 0.4);
+      return sqr(x + i * p, y, s, C.L[0], `<animate attributeName="fill" dur="${T}s" repeatCount="indefinite" calcMode="discrete" values="${C.L[0]};${C.L[3]};${C.L[0]}" keyTimes="0;${t};0.95"/>`);
+    }).join('');
+    cards.push(cardBox(b, `${label(b, 'extraction')}${big(b, '~95.4%')}${sub(b, 'across 8 extraction tiers')}${tiers}`));
+  }
+
   // 4. Workflows shipped: a contribution calendar fills up to 139 squares.
-  {
+  if (!who) {
     const b = cellAt(2, 1, 2, 1), T = 8, s = 9, p = 12, cols = 20;
     const gx = b.x + b.w - 18 - cols * p + (p - s), gy = b.y + 44;
     const rand = rng(139);
@@ -819,13 +831,13 @@ ${lines}${cur}`));
   }
 
   // 5. Focus: skills as pills; one lights up at a time.
-  {
-    const b = cellAt(0, 2, 2, 1), T = 9;
+  if (who) {
+    const b = cellAt(2, 0, 2, 1), T = 9;
     const pills = ['Multi-agent systems', 'Tool use & MCP', 'Hybrid & graph RAG', 'Voice agents · SIP', 'Evals & guardrails', 'Agent observability'];
-    let x = b.x + 18, y = b.y + 44;
+    let x = b.x + 18, y = b.y + 62;
     const out = pills.map((t, i) => {
       const w = Math.round(t.length * 6.5 + 20);
-      if (x + w > b.x + b.w - 18) { x = b.x + 18; y += 34; }
+      if (x + w > b.x + b.w - 18) { x = b.x + 18; y += 38; }
       const a = i / pills.length, e = (i + 1) / pills.length;
       const s = `<rect x="${x}" y="${y}" width="${w}" height="26" rx="13" fill="${C.bg}" stroke="${C.edge}">${windows('stroke', C.edge, C.accent, [[a + 0.005, e - 0.005]], T)}</rect><text x="${x + w / 2}" y="${y + 17.5}" text-anchor="middle" font-family="${SANS}" font-size="12" fill="${C.text}">${esc(t)}</text>`;
       x += w + 8;
@@ -835,64 +847,78 @@ ${lines}${cur}`));
   }
 
   // 6. Processing cost: a row of squares shrinks from 15 to 5 (−65%).
-  {
-    const b = cellAt(2, 2), T = 6, s = 9, p = 12, x = b.x + 18, y = b.y + b.h - 30;
+  if (!who) {
+    const b = cellAt(0, 1), T = 6, s = 9, p = 12, x = b.x + 18, y = b.y + b.h - 30;
     const row = Array.from({ length: 15 }, (_, i) => {
       if (i < 5) return sqr(x + i * p, y, s, C.L[3]);
       const t = r3(0.25 + ((15 - i) / 10) * 0.3);
       return sqr(x + i * p, y, s, C.L[3], `<animate attributeName="fill" dur="${T}s" repeatCount="indefinite" calcMode="discrete" values="${C.L[3]};${C.L[0]};${C.L[3]}" keyTimes="0;${t};0.95"/>`);
     }).join('');
-    cards.push(cardBox(b, `${label(b, 'processing cost')}${icon(b, 'down')}${big(b, '−65%', 70)}${row}`));
-  }
-
-  // 7. Based in.
-  {
-    const b = cellAt(3, 2);
-    cards.push(cardBox(b, `${label(b, 'based in')}${icon(b, 'globe')}
-<text x="${b.x + 18}" y="${b.y + 70}" font-family="${SANS}" font-size="24" font-weight="600" fill="${C.text}">Hyderabad</text>
-${sub(b, 'India · IST (UTC+05:30)', 92)}`));
+    cards.push(cardBox(b, `${label(b, 'processing cost')}${icon(b, 'down')}${big(b, '−65%')}${sub(b, 'per subpoena package')}${row}`));
   }
 
   // 8. Forecast error.
-  {
-    const b = cellAt(0, 3), s = 9, p = 12, x = b.x + 18, base = b.y + b.h - 22;
+  if (!who) {
+    const b = cellAt(1, 1), s = 9, p = 12, x = b.x + 18, base = b.y + b.h - 22;
     const hs = [2, 3, 3, 5, 4, 6, 5, 7, 6, 8, 7, 9, 8, 10, 9];
     const bars = hs.map((h, i) => Array.from({ length: Math.ceil(h / 3) }, (_, k) => sqr(x + i * p, base - (k + 1) * (s + 2), s, k === Math.ceil(h / 3) - 1 ? C.L[4] : C.L[2])).join('')).join('');
-    cards.push(cardBox(b, `${label(b, 'forecast error · WAPE')}${big(b, '5.1%', 68)}${bars}`));
+    cards.push(cardBox(b, `${label(b, 'forecast error · WAPE')}${big(b, '5.1%')}${sub(b, 'ticket-volume forecasting')}${bars}`));
   }
 
   // 9. Reconciliation: 23 of 25 squares matched (92%).
-  {
-    const b = cellAt(1, 3), T = 6, s = 9, p = 12, x = b.x + b.w - 18 - 5 * p + (p - s), y = b.y + 40;
+  if (!who) {
+    const b = cellAt(3, 0), T = 6, s = 9, p = 12, x = b.x + b.w - 18 - 5 * p + (p - s), y = b.y + 40;
     const grid = Array.from({ length: 25 }, (_, i) => {
       const gx = x + (i % 5) * p, gy = y + Math.floor(i / 5) * p;
       if (i >= 23) return sqr(gx, gy, s, C.L[0]);
       const t = r3(0.05 + (i / 23) * 0.4);
       return sqr(gx, gy, s, C.L[0], `<animate attributeName="fill" dur="${T}s" repeatCount="indefinite" calcMode="discrete" values="${C.L[0]};${C.L[3]};${C.L[0]}" keyTimes="0;${t};0.95"/>`);
     }).join('');
-    cards.push(cardBox(b, `${label(b, 'reconciliation')}${big(b, '92%', 76)}${sub(b, 'auto-matched', 98)}${grid}`));
+    cards.push(cardBox(b, `${label(b, 'reconciliation')}${big(b, '92%', 100)}${sub(b, 'of transactions auto-matched', 122)}${grid}`));
   }
 
   // 10. Background: education and certifications.
-  {
-    const b = cellAt(2, 3, 2, 1);
+  if (who) {
+    const b = cellAt(2, 1, 2, 1);
     const items = [['B.Tech, Electrical Eng.', 'Delhi Technological University'], ['Research Intern', 'IIT Indore · vision-language'], ['Claude Certified Architect', 'Anthropic'], ['Azure Data Scientist', 'Microsoft Certified']];
     const out = items.map(([a, bb], i) => {
-      const x = b.x + 18 + (i % 2) * (b.w / 2), y = b.y + 54 + Math.floor(i / 2) * 42;
+      const x = b.x + 18 + (i % 2) * (b.w / 2), y = b.y + 66 + Math.floor(i / 2) * 52;
       return `${sqr(x, y - 9, 8, C.L[3])}<text x="${x + 16}" y="${y}" font-family="${SANS}" font-size="13" font-weight="600" fill="${C.text}">${esc(a)}</text><text x="${x + 16}" y="${y + 17}" font-family="${SANS}" font-size="12" fill="${C.mute}">${esc(bb)}</text>`;
     }).join('');
     cards.push(cardBox(b, `${label(b, 'background')}${out}`));
   }
 
+  // 11. Pam, the voice agent: no headline number yet, so it says what the agent does on a call.
+  if (!who) {
+    const b = cellAt(0, 2, 4, 1), T = 8;
+    const pills = ['Inbound + outbound SIP', 'Caller verification', 'IVR / DTMF', 'Bookings · billing · payments', 'SIP REFER handoff + summary', 'Speech-model failover', 'RBAC + step-up auth', 'PII-safe logs'];
+    const x0 = b.x + 330; let x = x0, y = b.y + 24;
+    const out = pills.map((t, i) => {
+      const w = Math.round(t.length * 6.5 + 20);
+      if (x + w > b.x + b.w - 18) { x = x0; y += 34; }
+      const a = i / pills.length, e = (i + 1) / pills.length;
+      const s = `<rect x="${x}" y="${y}" width="${w}" height="26" rx="13" fill="${C.bg}" stroke="${C.edge}">${windows('stroke', C.edge, C.accent, [[a + 0.005, e - 0.005]], T)}</rect><text x="${x + w / 2}" y="${y + 17.5}" text-anchor="middle" font-family="${SANS}" font-size="12" fill="${C.text}">${esc(t)}</text>`;
+      x += w + 8;
+      return s;
+    }).join('');
+    // a small voice waveform made of squares
+    const hs = [1, 2, 3, 2, 1, 2, 3, 3, 2, 1, 1, 2, 3, 2, 1, 2, 1], wx = b.x + 96, wy = b.y + 62;
+    const wave = hs.map((h, i) => Array.from({ length: h }, (_, k) => sqr(wx + i * 9, wy - k * 9, 7, C.L[2], `<animate attributeName="fill" dur="1.6s" begin="${r3(i * 0.09)}s" repeatCount="indefinite" calcMode="discrete" values="${C.L[2]};${C.L[4]};${C.L[2]}" keyTimes="0;0.4;0.7"/>`)).join('')).join('');
+    cards.push(cardBox(b, `${label(b, 'pam · voice agent')}${big(b, 'Pam')}${wave}${sub(b, 'A multi-tenant voice agent on LiveKit that')}${sub(b, 'takes the call, does the task and hands off.', 112)}${out}`));
+  }
+
   const body = `<rect width="${W}" height="${H}" fill="${C.bg}"/>${cards.join('\n')}`;
-  return svg(W, H, 'At a glance: Krishna Nimmala, AI Engineer (GTM) at Innover Digital, Hyderabad, building Eurus. Subpoena turnaround 20 minutes (was 2 weeks); classification 98.38% across 28 tiers, 1,191 documents, 16 banks; 139 agent workflows shipped; processing cost down 65%; forecast error 5.1% WAPE; 92% of transactions auto-reconciled. Focus: multi-agent systems, tool use and MCP, hybrid and graph RAG, voice agents, evals and guardrails, agent observability. B.Tech Electrical Engineering at DTU, research intern at IIT Indore, Claude Certified Architect, Microsoft Certified Azure Data Scientist.', body);
+  const alt = who
+    ? 'At a glance: Krishna Nimmala, AI Engineer (GTM) at Innover Digital, Hyderabad, building Eurus. Focus: multi-agent systems, tool use and MCP, hybrid and graph RAG, voice agents, evals and guardrails, agent observability. Background: B.Tech in Electrical Engineering from Delhi Technological University, research intern at IIT Indore, Claude Certified Architect, Microsoft Certified Azure Data Scientist.'
+    : 'Results: subpoena turnaround 20 minutes (was 2 weeks); classification 98.38% across 28 tiers, 1,191 documents, 16 banks; extraction about 95.4% across 8 tiers; 92% of transactions auto-reconciled; processing cost down 65%; forecast error 5.1% WAPE; 139 agent workflows shipped. Pam, a multi-tenant LiveKit voice agent: inbound and outbound SIP, caller verification, IVR/DTMF, bookings, billing and payments, SIP REFER handoff with summary, speech-model failover, RBAC and step-up auth, PII-safe logs.';
+  return svg(W, H, alt, body);
 }
 
 // Draw everything twice: light (name.svg) and dark (name-dark.svg).
 for (const [mode, theme] of Object.entries(THEMES)) {
   Object.assign(C, theme);
   const suffix = mode === 'dark' ? '-dark' : '';
-  const files = { hero: hero(), bento: bento(), eurus: eurus(), 'voice-agent': voice() };
+  const files = { hero: hero(), bento: bento('who'), numbers: bento('nums'), eurus: eurus(), 'voice-agent': voice() };
   for (const [name, content] of Object.entries(files)) {
     fs.writeFileSync(new URL(`${name}${suffix}.svg`, OUT), content);
     console.log(`wrote assets/${name}${suffix}.svg (${(content.length / 1024).toFixed(1)} KB)`);

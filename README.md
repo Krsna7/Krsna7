@@ -52,11 +52,21 @@
 
 ## `$ whoami`
 
-<!-- Bento grid: who I am, headline numbers and background in one panel. Each card has a small live detail. -->
+<!-- Who I am, what I focus on and my background in one panel. -->
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/bento-dark.svg" />
-    <img width="100%" src="assets/bento.svg" alt="At a glance: Krishna Nimmala, AI Engineer (GTM) at Innover Digital, Hyderabad, building Eurus. Subpoena turnaround 20 minutes (was 2 weeks); classification 98.38% across 28 tiers and 16 banks; 139 agent workflows shipped; processing cost down 65%; forecast error 5.1% WAPE; 92% auto-reconciled. Focus: multi-agent systems, MCP, hybrid and graph RAG, voice agents, evals, observability. B.Tech EE at DTU, research intern at IIT Indore, Claude Certified Architect, Azure Data Scientist." />
+    <img width="100%" src="assets/bento.svg" alt="At a glance: Krishna Nimmala, AI Engineer (GTM) at Innover Digital, Hyderabad, building Eurus. Focus: multi-agent systems, tool use and MCP, hybrid and graph RAG, voice agents, evals and guardrails. Background: B.Tech from Delhi Technological University, research intern at IIT Indore, Claude Certified Architect, Azure Data Scientist." />
+  </picture>
+</p>
+
+## Results
+
+<!-- The measured numbers from shipped work, and what the Pam voice agent does on a call. -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg" />
+    <img width="100%" src="assets/numbers.svg" alt="Results: subpoena turnaround 20 minutes (was 2 weeks); classification 98.38% across 28 tiers and 16 banks; extraction about 95.4% across 8 tiers; 92% of transactions auto-reconciled; processing cost down 65%; forecast error 5.1% WAPE; 139 agent workflows shipped. Pam voice agent: inbound and outbound SIP, caller verification, IVR/DTMF, bookings, billing and payments, SIP REFER handoff, speech-model failover." />
   </picture>
 </p>
 
