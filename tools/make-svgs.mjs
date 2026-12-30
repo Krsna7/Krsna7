@@ -250,24 +250,38 @@ function hero() {
   });
   const flowPaths = [`<path id="gin" d="M686 ${cy} L840 ${cy}"/>`, `<path id="gout" d="M930 ${cy} L1090 ${cy}"/>`, `<path id="ship" d="M1150 ${cy} L1188 ${cy}"/>`];
 
+  // K7, the robot dinosaur from the portfolio site (same 26-wide pixel drawing), standing in as the orchestrator.
   const robot = sprite([
-    '.......aa.......',
-    '.......aa.......',
-    '........h.......',
-    '...hhhhhhhhhh...',
-    '..hbbbbbbbbbbh..',
-    '..hbeebbbbeebh..',
-    '..hbffbbbbffbh..',
-    '..hbbbbbbbbbbh..',
-    '..hbbmmmmmmbbh..',
-    '..hbbbbbbbbbbh..',
-    '...hhhhhhhhhh...',
-    '.....hhhhhh.....',
-    '..hhhhhhhhhhhh..',
-    '.hhbbbbccbbbbhh.',
-    '.hhbbbbccbbbbhh.',
-    '..hhhhhhhhhhhh..',
-  ], cx - 40, cy - 44, 5, { a: C.accent, h: C.text, b: C.panel, e: C.accent, f: C.accent, m: C.mute, c: C.L[3] }, {
+    '.................aa.......',
+    '.................aa.......',
+    '.................hh.......',
+    '..............hhhhhhhhhh..',
+    '.............hhhhhhhhhhhh.',
+    '.............hhhbbeebbhhh.',
+    '.............hhbbbeebbbhh.',
+    '.............hhbbbeebbbhh.',
+    '.............hhhbbbbbbhhh.',
+    '.............hhhhhhhhhhhh.',
+    '..............hhhhmmmmmmm.',
+    '..........h..hhhhhhhhh....',
+    '........hh.hhhhhhhhhhh....',
+    '......h.hhhhhhhhhhhh......',
+    '.....h.hhhhhhhhhh.........',
+    '.....hhhhhhhhhhhhh........',
+    '......hhhhhhhhhhhhddd.....',
+    '....h.hhhhhhhhhhhh..h.....',
+    '...hhhhhhhhhhhhhhh........',
+    '..hhhhhhhhhhhhhhhh........',
+    '.hhhhhhhhhhhhhhhhd........',
+    'hhhhhhhhhhhhhhhhdd........',
+    'hhhh...hhhhhhhhdd.........',
+    '........hhhhhhdd..........',
+    '........ddd..ddd..........',
+    '........ddd..ddd..........',
+    '........ddd..ddd..........',
+    '........ddd..ddd..........',
+    '........hhhhhhhhhh........',
+  ], cx - 39, cy - 47, 3, { a: C.accent, h: C.text, d: C.mute, b: C.panel, e: C.accent, m: C.mute }, {
     a: `<animate attributeName="opacity" values="1;1;0.25;0.25" keyTimes="0;0.5;0.51;1" dur="1s" repeatCount="indefinite"/>`,
     e: `<animate attributeName="opacity" values="1;1;0;1" keyTimes="0;0.94;0.96;1" dur="3.2s" repeatCount="indefinite"/>`,
     m: windows('fill', C.mute, C.accent, tools.map((_, i) => [call(i).backS, call(i).backE]), T),
@@ -371,7 +385,7 @@ ${tools.map((_, i) => packet(`t${i}`, call(i).backS, call(i).backE, T, C.text, t
 ${packet('gout', gateIn[0], gateIn[1], T, C.L[3])}
 ${packet('ship', shipOut[0], shipOut[1], T, C.accent)}
 </g>`;
-  return svg(W, H, 'Krishna Nimmala, AI Engineer, written as a 3D block of GitHub contribution squares that drops in column by column. Animation: a pixel robot orchestrator receives a goal, plans, calls web search, code, MCP tools, memory, sub-agents and APIs in turn, reflects, passes an eval gate and ships.', body);
+  return svg(W, H, 'Krishna Nimmala, AI Engineer, written as a 3D block of GitHub contribution squares that drops in column by column. Animation: K7, a pixel robot dinosaur, orchestrator receives a goal, plans, calls web search, code, MCP tools, memory, sub-agents and APIs in turn, reflects, passes an eval gate and ships.', body);
 }
 
 // ---------------------------------------------------------------------------
