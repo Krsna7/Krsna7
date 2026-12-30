@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="520" height="240" viewBox="0 0 520 240" role="img" aria-label="Voice agent: a caller on SIP talks to a LiveKit AI agent; animated pixel waveform and live transcript with intent detection." fill="none">
+<title>Voice agent: a caller on SIP talks to a LiveKit AI agent; animated pixel waveform and live transcript with intent detection.</title>
+<defs>
+<clipPath id="v1"><rect x="22" y="160" height="24" width="0"><animate attributeName="width" dur="9s" repeatCount="indefinite" calcMode="discrete" values="2;2;9.8;17.6;25.4;33.2;41;48.8;56.6;64.4;72.2;80;87.8;95.6;103.4;111.2;119;126.8;134.6;142.4;150.2;158;165.8;173.6;181.4;189.2;197;204.8;212.6;220.4;228.2;236;243.8;251.6;259.4;267.2;275;282.8;290.6;298.4;306.2;314;321.8;329.6;337.4;337.4;329.6;321.8;314;306.2;298.4;290.6;282.8;275;267.2;259.4;251.6;243.8;236;228.2;220.4;212.6;204.8;197;189.2;181.4;173.6;165.8;158;150.2;142.4;134.6;126.8;119;111.2;103.4;95.6;87.8;80;72.2;64.4;56.6;48.8;41;33.2;25.4;17.6;9.8;2" keyTimes="0;0.05;0.058;0.065;0.073;0.081;0.088;0.096;0.104;0.111;0.119;0.127;0.134;0.142;0.15;0.157;0.165;0.173;0.18;0.188;0.196;0.203;0.211;0.219;0.227;0.234;0.242;0.25;0.257;0.265;0.273;0.28;0.288;0.296;0.303;0.311;0.319;0.326;0.334;0.342;0.349;0.357;0.365;0.372;0.38;0.9;0.902;0.903;0.905;0.907;0.908;0.91;0.911;0.913;0.915;0.916;0.918;0.92;0.921;0.923;0.924;0.926;0.928;0.929;0.931;0.933;0.934;0.936;0.937;0.939;0.941;0.942;0.944;0.946;0.947;0.949;0.95;0.952;0.954;0.955;0.957;0.959;0.96;0.962;0.963;0.965;0.967;0.968;0.97"/></rect></clipPath>
+<clipPath id="v2"><rect x="22" y="188" height="24" width="0"><animate attributeName="width" dur="9s" repeatCount="indefinite" calcMode="discrete" values="2;2;9.8;17.6;25.4;33.2;41;48.8;56.6;64.4;72.2;80;87.8;95.6;103.4;111.2;119;126.8;134.6;142.4;150.2;158;165.8;173.6;181.4;189.2;197;204.8;212.6;220.4;228.2;236;243.8;251.6;259.4;267.2;275;282.8;290.6;298.4;306.2;314;321.8;329.6;337.4;345.2;353;360.8;368.6;376.4;376.4;368.6;360.8;353;345.2;337.4;329.6;321.8;314;306.2;298.4;290.6;282.8;275;267.2;259.4;251.6;243.8;236;228.2;220.4;212.6;204.8;197;189.2;181.4;173.6;165.8;158;150.2;142.4;134.6;126.8;119;111.2;103.4;95.6;87.8;80;72.2;64.4;56.6;48.8;41;33.2;25.4;17.6;9.8;2" keyTimes="0;0.45;0.457;0.464;0.471;0.478;0.484;0.491;0.498;0.505;0.512;0.519;0.526;0.533;0.539;0.546;0.553;0.56;0.567;0.574;0.581;0.588;0.594;0.601;0.608;0.615;0.622;0.629;0.636;0.643;0.649;0.656;0.663;0.67;0.677;0.684;0.691;0.698;0.704;0.711;0.718;0.725;0.732;0.739;0.746;0.753;0.759;0.766;0.773;0.78;0.9;0.901;0.903;0.904;0.906;0.907;0.909;0.91;0.912;0.913;0.915;0.916;0.918;0.919;0.92;0.922;0.923;0.925;0.926;0.928;0.929;0.931;0.932;0.934;0.935;0.936;0.938;0.939;0.941;0.942;0.944;0.945;0.947;0.948;0.95;0.951;0.953;0.954;0.955;0.957;0.958;0.96;0.961;0.963;0.964;0.966;0.967;0.969;0.97"/></rect></clipPath></defs>
+<rect x="0.5" y="0.5" width="519" height="239" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+<rect x="40" y="66" width="52" height="52" rx="6" fill="#f6f8fa" stroke="#d0d7de"></rect>
+<path d="M50 76h4v4h-4zM54 76h4v4h-4zM50 80h4v4h-4zM54 80h4v4h-4zM58 80h4v4h-4zM50 84h4v4h-4zM54 84h4v4h-4zM58 84h4v4h-4zM54 88h4v4h-4zM58 88h4v4h-4zM58 92h4v4h-4zM62 92h4v4h-4zM62 96h4v4h-4zM66 96h4v4h-4zM74 96h4v4h-4zM78 96h4v4h-4zM66 100h4v4h-4zM70 100h4v4h-4zM74 100h4v4h-4zM78 100h4v4h-4zM70 104h4v4h-4zM74 104h4v4h-4zM78 104h4v4h-4z" fill="#1f2328"></path>
+<text x="66" y="142" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#59636e">SIP / PSTN</text>
+<rect x="120" y="88" width="8" height="8" rx="2" fill="#40c463">
+  <animate attributeName="height" values="8;12;4;8;8" dur="1.1s" begin="-0s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;86;90;88;88" dur="1.1s" begin="-0s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="134" y="88" width="8" height="8" rx="2" fill="#30a14e">
+  <animate attributeName="height" values="8;36;12;28;8" dur="1.22s" begin="-0.09s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;74;86;78;88" dur="1.22s" begin="-0.09s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="148" y="88" width="8" height="8" rx="2" fill="#216e39">
+  <animate attributeName="height" values="8;20;8;16;8" dur="1.34s" begin="-0.18s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;82;88;84;88" dur="1.34s" begin="-0.18s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="162" y="88" width="8" height="8" rx="2" fill="#40c463">
+  <animate attributeName="height" values="8;48;20;36;8" dur="1.46s" begin="-0.27s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;68;82;74;88" dur="1.46s" begin="-0.27s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="176" y="88" width="8" height="8" rx="2" fill="#30a14e">
+  <animate attributeName="height" values="8;24;8;20;8" dur="1.58s" begin="-0.36s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;80;88;82;88" dur="1.58s" begin="-0.36s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="190" y="88" width="8" height="8" rx="2" fill="#216e39">
+  <animate attributeName="height" values="8;40;16;32;8" dur="1.1s" begin="-0.45s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;72;84;76;88" dur="1.1s" begin="-0.45s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="204" y="88" width="8" height="8" rx="2" fill="#40c463">
+  <animate attributeName="height" values="8;12;4;8;8" dur="1.22s" begin="-0.54s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;86;90;88;88" dur="1.22s" begin="-0.54s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="218" y="88" width="8" height="8" rx="2" fill="#30a14e">
+  <animate attributeName="height" values="8;32;12;24;8" dur="1.34s" begin="-0.63s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;76;86;80;88" dur="1.34s" begin="-0.63s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="232" y="88" width="8" height="8" rx="2" fill="#216e39">
+  <animate attributeName="height" values="8;52;20;40;8" dur="1.46s" begin="-0.72s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;66;82;72;88" dur="1.46s" begin="-0.72s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="246" y="88" width="8" height="8" rx="2" fill="#40c463">
+  <animate attributeName="height" values="8;20;8;16;8" dur="1.58s" begin="-0.81s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;82;88;84;88" dur="1.58s" begin="-0.81s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="260" y="88" width="8" height="8" rx="2" fill="#30a14e">
+  <animate attributeName="height" values="8;40;16;32;8" dur="1.1s" begin="-0.9s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;72;84;76;88" dur="1.1s" begin="-0.9s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="274" y="88" width="8" height="8" rx="2" fill="#216e39">
+  <animate attributeName="height" values="8;16;4;12;8" dur="1.22s" begin="-0.99s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;84;90;86;88" dur="1.22s" begin="-0.99s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="288" y="88" width="8" height="8" rx="2" fill="#40c463">
+  <animate attributeName="height" values="8;44;16;36;8" dur="1.34s" begin="-1.08s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;70;84;74;88" dur="1.34s" begin="-1.08s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="302" y="88" width="8" height="8" rx="2" fill="#30a14e">
+  <animate attributeName="height" values="8;28;12;20;8" dur="1.46s" begin="-1.17s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;78;86;82;88" dur="1.46s" begin="-1.17s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="316" y="88" width="8" height="8" rx="2" fill="#216e39">
+  <animate attributeName="height" values="8;36;16;28;8" dur="1.58s" begin="-1.26s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;74;84;78;88" dur="1.58s" begin="-1.26s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="330" y="88" width="8" height="8" rx="2" fill="#40c463">
+  <animate attributeName="height" values="8;16;8;12;8" dur="1.1s" begin="-1.35s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;84;88;86;88" dur="1.1s" begin="-1.35s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="344" y="88" width="8" height="8" rx="2" fill="#30a14e">
+  <animate attributeName="height" values="8;44;16;32;8" dur="1.22s" begin="-1.44s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;70;84;76;88" dur="1.22s" begin="-1.44s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="358" y="88" width="8" height="8" rx="2" fill="#216e39">
+  <animate attributeName="height" values="8;24;8;16;8" dur="1.34s" begin="-1.53s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;80;88;84;88" dur="1.34s" begin="-1.53s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="372" y="88" width="8" height="8" rx="2" fill="#40c463">
+  <animate attributeName="height" values="8;32;12;24;8" dur="1.46s" begin="-1.62s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;76;86;80;88" dur="1.46s" begin="-1.62s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="386" y="88" width="8" height="8" rx="2" fill="#30a14e">
+  <animate attributeName="height" values="8;12;4;8;8" dur="1.58s" begin="-1.71s" repeatCount="indefinite" calcMode="discrete"/>
+  <animate attributeName="y" values="88;86;90;88;88" dur="1.58s" begin="-1.71s" repeatCount="indefinite" calcMode="discrete"/>
+</rect>
+<rect x="432" y="66" width="52" height="52" rx="6" stroke="#1a7f37" opacity="0">
+  <animate attributeName="opacity" values="0.8;0" dur="1.8s" repeatCount="indefinite"/>
+  <animate attributeName="x" values="432;424" dur="1.8s" repeatCount="indefinite"/>
+  <animate attributeName="y" values="66;58" dur="1.8s" repeatCount="indefinite"/>
+  <animate attributeName="width" values="52;68" dur="1.8s" repeatCount="indefinite"/>
+  <animate attributeName="height" values="52;68" dur="1.8s" repeatCount="indefinite"/>
+</rect>
+<rect x="432" y="66" width="52" height="52" rx="6" fill="#f6f8fa" stroke="#d0d7de"></rect>
+<path d="M454 76h4v4h-4zM458 76h4v4h-4zM450 80h4v4h-4zM454 80h4v4h-4zM458 80h4v4h-4zM462 80h4v4h-4zM446 84h4v4h-4zM454 84h4v4h-4zM458 84h4v4h-4zM466 84h4v4h-4zM446 88h4v4h-4zM450 88h4v4h-4zM454 88h4v4h-4zM458 88h4v4h-4zM462 88h4v4h-4zM466 88h4v4h-4zM446 92h4v4h-4zM466 92h4v4h-4zM446 96h4v4h-4zM450 96h4v4h-4zM454 96h4v4h-4zM458 96h4v4h-4zM462 96h4v4h-4zM466 96h4v4h-4zM450 100h4v4h-4zM462 100h4v4h-4zM450 104h4v4h-4zM462 104h4v4h-4z" fill="#1a7f37"></path>
+<text x="458" y="142" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#59636e">LiveKit agent</text>
+<line x1="20" y1="156.5" x2="500" y2="156.5" stroke="#d0d7de"/>
+<text x="24" y="178" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#1f2328" clip-path="url(#v1)" xml:space="preserve">caller › &quot;Can I move my booking to Friday?&quot;</text>
+<text x="24" y="206" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace" font-size="13" fill="#1a7f37" clip-path="url(#v2)" xml:space="preserve">agent  › verified ✓ · intent: booking.reschedule</text>
+</svg>
