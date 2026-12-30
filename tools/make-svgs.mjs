@@ -914,11 +914,43 @@ ${lines}${cur}`));
   return svg(W, H, alt, body);
 }
 
+// Tech stack as an even grid: six groups, six tools each, every cell the same size.
+// To change a tool, edit the lists below and keep six per row so the grid stays even.
+const STACK = [
+  ['Languages', ['Python', 'TypeScript', 'SQL', 'C', 'C++', 'Bash']],
+  ['AI & Agentic', ['Agent Framework', 'LangGraph', 'LiveKit Agents', 'MCP', 'Graph RAG', 'LLM-judge evals']],
+  ['LLM Platforms', ['Azure AI Foundry', 'Azure OpenAI', 'OpenAI', 'Anthropic Claude', 'AWS Bedrock', 'Vertex AI']],
+  ['ML & Data', ['Databricks', 'PySpark', 'MLflow', 'Hugging Face', 'PyTorch', 'LoRA / QLoRA']],
+  ['Cloud & DevOps', ['Azure', 'AWS', 'Terraform', 'Docker', 'Kubernetes', 'GitHub Actions']],
+  ['Backend & DBs', ['FastAPI', 'NestJS', 'PostgreSQL', 'Neo4j', 'Cosmos DB', 'DynamoDB']],
+];
+function stack() {
+  const W = 1000, pad = 16, labW = 150, gap = 10, rowH = 38, cols = 6, T = 9;
+  const cw = (W - 2 * pad - labW - cols * gap) / cols;
+  const H = 2 * pad + STACK.length * rowH + (STACK.length - 1) * gap;
+  const rows = STACK.map(([name, tools], r) => {
+    const y = pad + r * (rowH + gap);
+    // the group label sits in its own cell, with one contribution square as a marker
+    const lab = `<rect x="${pad}" y="${y}" width="${labW}" height="${rowH}" rx="6" fill="${C.bg}" stroke="${C.edge}"/>
+<rect x="${pad + 14}" y="${y + rowH / 2 - 5}" width="10" height="10" rx="2" fill="${C.L[3]}"/>
+<text x="${pad + 34}" y="${y + rowH / 2 + 4.5}" font-family="${MONO}" font-size="12" fill="${C.text}">${esc(name)}</text>`;
+    const cells = tools.map((t, c) => {
+      const x = pad + labW + gap + c * (cw + gap);
+      // a soft highlight sweeps across the grid, one diagonal at a time
+      const a = ((r + c) / (STACK.length + cols)) * 0.8, e = a + 0.09;
+      return `<rect x="${r3(x)}" y="${y}" width="${r3(cw)}" height="${rowH}" rx="6" fill="${C.panel}" stroke="${C.edge}">${windows('stroke', C.edge, C.accent, [[a + 0.005, e]], T)}</rect>
+<text x="${r3(x + cw / 2)}" y="${y + rowH / 2 + 4.5}" text-anchor="middle" font-family="${SANS}" font-size="12.5" font-weight="500" fill="${C.text}">${esc(t)}</text>`;
+    }).join('\n');
+    return lab + '\n' + cells;
+  }).join('\n');
+  return svg(W, H, 'Tech stack. ' + STACK.map(([n, t]) => `${n}: ${t.join(', ')}`).join('. ') + '.', `<rect width="${W}" height="${H}" fill="${C.bg}"/>${rows}`);
+}
+
 // Draw everything twice: light (name.svg) and dark (name-dark.svg).
 for (const [mode, theme] of Object.entries(THEMES)) {
   Object.assign(C, theme);
   const suffix = mode === 'dark' ? '-dark' : '';
-  const files = { hero: hero(), bento: bento('who'), numbers: bento('nums'), eurus: eurus(), 'voice-agent': voice() };
+  const files = { hero: hero(), stack: stack(), bento: bento('who'), numbers: bento('nums'), eurus: eurus(), 'voice-agent': voice() };
   for (const [name, content] of Object.entries(files)) {
     fs.writeFileSync(new URL(`${name}${suffix}.svg`, OUT), content);
     console.log(`wrote assets/${name}${suffix}.svg (${(content.length / 1024).toFixed(1)} KB)`);

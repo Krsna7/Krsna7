@@ -29,25 +29,12 @@
 
 ## Tech Stack
 
-<!-- Square icons from skillicons.dev for the core tools; shields.io badges for AI tools that have no icon there. -->
+<!-- An even grid: six groups, six tools each. Edit the STACK list in tools/make-svgs.mjs and re-run it. -->
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,cpp,ts,bash,fastapi,nestjs,pytorch,postgres,dynamodb&perline=9" alt="Languages and backend" />
-  <br/>
-  <img src="https://skillicons.dev/icons?i=azure,aws,gcp,terraform,docker,githubactions,linux,git&perline=8" alt="Cloud and DevOps" />
-</p>
-
-<!-- One short row for the AI tools that have no square icon. -->
-<p align="center">
-  <img src="https://img.shields.io/badge/Microsoft%20Agent%20Framework-5E5E5E?style=flat-square&logo=microsoft&logoColor=white" />
-  <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langchain&logoColor=white" />
-  <img src="https://img.shields.io/badge/LiveKit%20Agents-1F1F1F?style=flat-square&logo=webrtc&logoColor=white" />
-  <img src="https://img.shields.io/badge/MCP-000000?style=flat-square&logo=anthropic&logoColor=white" />
-  <img src="https://img.shields.io/badge/Azure%20AI%20Foundry-0078D4?style=flat-square&logo=microsoftazure&logoColor=white" />
-  <img src="https://img.shields.io/badge/Claude-D97757?style=flat-square&logo=anthropic&logoColor=white" />
-  <img src="https://img.shields.io/badge/AWS%20Bedrock-FF9900?style=flat-square&logo=amazonwebservices&logoColor=white" />
-  <img src="https://img.shields.io/badge/Databricks-FF3621?style=flat-square&logo=databricks&logoColor=white" />
-  <img src="https://img.shields.io/badge/MLflow-0194E2?style=flat-square&logo=mlflow&logoColor=white" />
-  <img src="https://img.shields.io/badge/Neo4j-4581C3?style=flat-square&logo=neo4j&logoColor=white" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
+    <img width="100%" src="assets/stack.svg" alt="Tech stack. Languages: Python, TypeScript, SQL, C, C++, Bash. AI and Agentic: Microsoft Agent Framework, LangGraph, LiveKit Agents, MCP, hybrid and graph RAG, LLM-as-judge evals. LLM Platforms: Azure AI Foundry, Azure OpenAI, OpenAI, Anthropic Claude, AWS Bedrock, Vertex AI. ML and Data: Databricks, PySpark, MLflow, Hugging Face, PyTorch, LoRA and QLoRA. Cloud and DevOps: Azure, AWS, Terraform, Docker, Kubernetes, GitHub Actions. Backend and databases: FastAPI, NestJS, PostgreSQL, Neo4j, Cosmos DB, DynamoDB." />
+  </picture>
 </p>
 
 ## `$ whoami`
