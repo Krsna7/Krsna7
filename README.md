@@ -49,11 +49,11 @@
 
 ## Results
 
-<!-- The measured numbers from shipped work, and what the Pam voice agent does on a call. -->
+<!-- The measured numbers from shipped work. -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg" />
-    <img width="100%" src="assets/numbers.svg" alt="Results: subpoena turnaround 20 minutes (was 2 weeks); classification 98.38% across 28 tiers and 16 banks; extraction about 95.4% across 8 tiers; 92% of transactions auto-reconciled; processing cost down 65%; forecast error 5.1% WAPE; 139 agent workflows shipped. Pam voice agent: inbound and outbound SIP, caller verification, IVR/DTMF, bookings, billing and payments, SIP REFER handoff, speech-model failover." />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/numbers-dark.svg?v=2" />
+    <img width="100%" src="assets/numbers.svg?v=2" alt="Results: subpoena turnaround 20 minutes (was 2 weeks); classification 98.38% across 28 tiers and 16 banks; extraction about 95.4% across 8 tiers; 92% of transactions auto-reconciled; processing cost down 65%; forecast error 5.1% WAPE; 139 agent workflows shipped." />
   </picture>
 </p>
 
@@ -101,8 +101,11 @@
     </td>
     <td width="48%" valign="top">
       <h3>Pam · AI Voice Agent System</h3>
-      <p>Multi-tenant <b>LiveKit</b> voice platform with inbound/outbound SIP, swappable speech models and failover. Agents handle caller verification, IVR/DTMF, bookings, billing and payments, then hand off with <b>SIP REFER</b> and a summary.</p>
-      <p>Hardened with RBAC, step-up auth, confirmation gates, idempotency, circuit breakers, PII-safe logging and prompt-injection defenses.</p>
+      <p>A multi-tenant voice agent on <b>LiveKit</b> that takes the call, does the task and hands off.</p>
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/pam-dark.svg" />
+        <img width="100%" src="assets/pam.svg" alt="What Pam handles: inbound and outbound SIP, caller verification, IVR/DTMF, bookings, billing and payments, SIP REFER handoff with summary, speech-model failover, RBAC and step-up auth, PII-safe logs." />
+      </picture>
       <p>
         <img src="https://img.shields.io/badge/LiveKit-1F1F1F?style=flat-square&logo=webrtc&logoColor=white" />
         <img src="https://img.shields.io/badge/SIP%20%2F%20PSTN-57606a?style=flat-square" />

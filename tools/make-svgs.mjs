@@ -717,12 +717,12 @@ ${head}</g>`;
 // cards of different sizes. Each card has a small live detail drawn in contribution squares.
 // ---------------------------------------------------------------------------
 // Two panels share this grid code: 'who' is the $ whoami panel (terminal, focus, background);
-// 'nums' is the results panel (the measured numbers, plus a card for the Pam voice agent).
+// 'nums' is the results panel (the measured numbers).
 function bento(kind = 'who') {
   const who = kind === 'who';
   const W = 1000, pad = 16, gap = 14;
   const cw = (W - 2 * pad - 3 * gap) / 4;
-  const rowsH = who ? [168, 168] : [168, 168, 132];
+  const rowsH = [168, 168];
   const H = 2 * pad + rowsH.reduce((a, b) => a + b, 0) + (rowsH.length - 1) * gap;
   const cellAt = (c, r, cs = 1, rs = 1) => ({
     x: pad + c * (cw + gap), y: pad + rowsH.slice(0, r).reduce((a, b) => a + b, 0) + r * gap,
@@ -888,29 +888,10 @@ ${lines}${cur}`));
     cards.push(cardBox(b, `${label(b, 'background')}${out}`));
   }
 
-  // 11. Pam, the voice agent: no headline number yet, so it says what the agent does on a call.
-  if (!who) {
-    const b = cellAt(0, 2, 4, 1), T = 8;
-    const pills = ['Inbound + outbound SIP', 'Caller verification', 'IVR / DTMF', 'Bookings · billing · payments', 'SIP REFER handoff + summary', 'Speech-model failover', 'RBAC + step-up auth', 'PII-safe logs'];
-    const x0 = b.x + 330; let x = x0, y = b.y + 24;
-    const out = pills.map((t, i) => {
-      const w = Math.round(t.length * 6.5 + 20);
-      if (x + w > b.x + b.w - 18) { x = x0; y += 34; }
-      const a = i / pills.length, e = (i + 1) / pills.length;
-      const s = `<rect x="${x}" y="${y}" width="${w}" height="26" rx="13" fill="${C.bg}" stroke="${C.edge}">${windows('stroke', C.edge, C.accent, [[a + 0.005, e - 0.005]], T)}</rect><text x="${x + w / 2}" y="${y + 17.5}" text-anchor="middle" font-family="${SANS}" font-size="12" fill="${C.text}">${esc(t)}</text>`;
-      x += w + 8;
-      return s;
-    }).join('');
-    // a small voice waveform made of squares
-    const hs = [1, 2, 3, 2, 1, 2, 3, 3, 2, 1, 1, 2, 3, 2, 1, 2, 1], wx = b.x + 96, wy = b.y + 62;
-    const wave = hs.map((h, i) => Array.from({ length: h }, (_, k) => sqr(wx + i * 9, wy - k * 9, 7, C.L[2], `<animate attributeName="fill" dur="1.6s" begin="${r3(i * 0.09)}s" repeatCount="indefinite" calcMode="discrete" values="${C.L[2]};${C.L[4]};${C.L[2]}" keyTimes="0;0.4;0.7"/>`)).join('')).join('');
-    cards.push(cardBox(b, `${label(b, 'pam · voice agent')}${big(b, 'Pam')}${wave}${sub(b, 'A multi-tenant voice agent on LiveKit that')}${sub(b, 'takes the call, does the task and hands off.', 112)}${out}`));
-  }
-
   const body = `<rect width="${W}" height="${H}" fill="${C.bg}"/>${cards.join('\n')}`;
   const alt = who
     ? 'At a glance: Krishna Nimmala, AI Engineer (GTM) at Innover Digital, Hyderabad, building Eurus. Focus: multi-agent systems, tool use and MCP, hybrid and graph RAG, voice agents, evals and guardrails, agent observability. Background: B.Tech in Electrical Engineering from Delhi Technological University, research intern at IIT Indore, Claude Certified Architect, Microsoft Certified Azure Data Scientist.'
-    : 'Results: subpoena turnaround 20 minutes (was 2 weeks); classification 98.38% across 28 tiers, 1,191 documents, 16 banks; extraction about 95.4% across 8 tiers; 92% of transactions auto-reconciled; processing cost down 65%; forecast error 5.1% WAPE; 139 agent workflows shipped. Pam, a multi-tenant LiveKit voice agent: inbound and outbound SIP, caller verification, IVR/DTMF, bookings, billing and payments, SIP REFER handoff with summary, speech-model failover, RBAC and step-up auth, PII-safe logs.';
+    : 'Results: subpoena turnaround 20 minutes (was 2 weeks); classification 98.38% across 28 tiers, 1,191 documents, 16 banks; extraction about 95.4% across 8 tiers; 92% of transactions auto-reconciled; processing cost down 65%; forecast error 5.1% WAPE; 139 agent workflows shipped.';
   return svg(W, H, alt, body);
 }
 
@@ -994,11 +975,28 @@ function stack() {
   return svg(W, H, 'Tech stack. ' + STACK.map(([n, t]) => `${n}: ${t.join(', ')}`).join('. ') + '.', `<rect width="${W}" height="${H}" fill="${C.bg}"/>${rows}`);
 }
 
+// What Pam does on a call, as a block of pills for the Featured Builds card. One pill lights up at a time.
+const PAM = ['Inbound + outbound SIP', 'Caller verification', 'IVR / DTMF', 'Bookings · billing · payments', 'SIP REFER handoff + summary', 'Speech-model failover', 'RBAC + step-up auth', 'PII-safe logs'];
+function pam() {
+  const W = 460, T = 8, h = 28, gy = 8;
+  let x = 0, y = 1;
+  const out = PAM.map((t, i) => {
+    const w = Math.round(t.length * 6.7 + 24);
+    if (x + w > W) { x = 0; y += h + gy; }
+    const a = i / PAM.length, e = (i + 1) / PAM.length;
+    const s = `<rect x="${x + 0.5}" y="${y}" width="${w}" height="${h}" rx="14" fill="${C.panel}" stroke="${C.edge}">${windows('stroke', C.edge, C.accent, [[a + 0.005, e - 0.005]], T)}</rect><text x="${x + w / 2}" y="${y + 18.5}" text-anchor="middle" font-family="${SANS}" font-size="12.5" fill="${C.text}">${esc(t)}</text>`;
+    x += w + 8;
+    return s;
+  }).join('');
+  const H = y + h + 2;
+  return svg(W, H, 'What Pam handles: ' + PAM.join(', ') + '.', out);
+}
+
 // Draw everything twice: light (name.svg) and dark (name-dark.svg).
 for (const [mode, theme] of Object.entries(THEMES)) {
   Object.assign(C, theme);
   const suffix = mode === 'dark' ? '-dark' : '';
-  const files = { hero: hero(), stack: stack(), bento: bento('who'), numbers: bento('nums'), eurus: eurus(), 'voice-agent': voice() };
+  const files = { hero: hero(), stack: stack(), bento: bento('who'), numbers: bento('nums'), pam: pam(), eurus: eurus(), 'voice-agent': voice() };
   for (const [name, content] of Object.entries(files)) {
     fs.writeFileSync(new URL(`${name}${suffix}.svg`, OUT), content);
     console.log(`wrote assets/${name}${suffix}.svg (${(content.length / 1024).toFixed(1)} KB)`);
