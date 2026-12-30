@@ -32,8 +32,8 @@
 <!-- An even grid: six groups, six tools each. Edit the STACK list in tools/make-svgs.mjs and re-run it. -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg" />
-    <img width="100%" src="assets/stack.svg" alt="Tech stack. Languages: Python, TypeScript, SQL, C, C++, Bash. AI and Agentic: Microsoft Agent Framework, LangGraph, LiveKit Agents, MCP, hybrid and graph RAG, LLM-as-judge evals. LLM Platforms: Azure AI Foundry, Azure OpenAI, OpenAI, Anthropic Claude, AWS Bedrock, Vertex AI. ML and Data: Databricks, PySpark, MLflow, Hugging Face, PyTorch, LoRA and QLoRA. Cloud and DevOps: Azure, AWS, Terraform, Docker, Kubernetes, GitHub Actions. Backend and databases: FastAPI, NestJS, PostgreSQL, Neo4j, Cosmos DB, DynamoDB." />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg?v=3" />
+    <img width="100%" src="assets/stack.svg?v=3" alt="Tech stack. Languages: Python, TypeScript, SQL, C, C++, Bash. AI and Agentic: Microsoft Agent Framework, LangGraph, LiveKit Agents, MCP, hybrid and graph RAG, LLM-as-judge evals. LLM Platforms: Azure AI Foundry, Azure OpenAI, OpenAI, Anthropic Claude, AWS Bedrock, Vertex AI. ML and Data: Databricks, PySpark, MLflow, Hugging Face, PyTorch, LoRA and QLoRA. Cloud and DevOps: Azure, AWS, Terraform, Docker, Kubernetes, GitHub Actions. Backend and databases: FastAPI, NestJS, PostgreSQL, Neo4j, Cosmos DB, DynamoDB." />
   </picture>
 </p>
 
